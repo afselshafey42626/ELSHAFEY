@@ -1,0 +1,1660 @@
+<style>
+  #erp-root {
+    --charcoal: #1C1F22;
+    --panel: #24282C;
+    --panel-2: #2B3034;
+    --steel: #3E5C76;
+    --steel-light: #6C8EAD;
+    --yellow: #F2B705;
+    --green: #4C9A6A;
+    --red: #C1462F;
+    --off-white: #EDEFF1;
+    --mid-gray: #8A9198;
+    --line: #383E43;
+    font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Inter', -apple-system, sans-serif;
+    background: var(--charcoal);
+    color: var(--off-white);
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 640px;
+    display: flex;
+    font-size: 14px;
+    direction: rtl;
+    position: relative;
+  }
+  #erp-root * { box-sizing: border-box; }
+  #erp-root .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+  #erp-root .sidebar {
+    width: 190px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  #erp-root .brand {
+    padding: 0 18px 18px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  #erp-root .brand .tag {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  #erp-root .brand h1 {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    margin: 4px 0 0 0;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  #erp-root .nav-item {
+    padding: 11px 18px;
+    cursor: pointer;
+    color: var(--mid-gray);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    border-right: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: all .12s ease;
+  }
+  #erp-root .nav-item:hover { color: var(--off-white); background: var(--panel-2); }
+  #erp-root .nav-item.active {
+    color: var(--off-white);
+    background: var(--panel-2);
+    border-right-color: var(--yellow);
+    font-weight: 600;
+  }
+  #erp-root .nav-item .dot { font-size: 9px; opacity: .6; }
+  #erp-root .sidebar-foot {
+    margin-top: auto;
+    padding: 12px 18px;
+    font-size: 11px;
+    color: var(--mid-gray);
+    border-top: 1px solid var(--line);
+  }
+
+  #erp-root .main { flex: 1; padding: 22px 26px; overflow-y: auto; max-height: 640px; }
+  #erp-root .topbar {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 18px;
+  }
+  #erp-root .topbar h2 {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 22px;
+    margin: 0;
+  }
+  #erp-root .topbar .sub { color: var(--mid-gray); font-size: 12px; margin-top: 3px; }
+
+  #erp-root .btn {
+    background: var(--steel);
+    color: var(--off-white);
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background .12s ease;
+  }
+  #erp-root .btn:hover { background: var(--steel-light); }
+  #erp-root .btn.yellow { background: var(--yellow); color: #1C1F22; }
+  #erp-root .btn.yellow:hover { background: #ffce33; }
+  #erp-root .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--mid-gray); }
+  #erp-root .btn.ghost:hover { color: var(--off-white); border-color: var(--steel-light); }
+  #erp-root .btn.small { padding: 5px 10px; font-size: 11px; }
+
+  #erp-root .stat-row { display: flex; gap: 14px; margin-bottom: 20px; }
+  #erp-root .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    flex: 1;
+  }
+  #erp-root .stat-card .label {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray);
+  }
+  #erp-root .stat-card .value {
+    font-family: 'Oswald', sans-serif; font-size: 28px; margin-top: 4px;
+  }
+  #erp-root .stat-card.alert .value { color: var(--red); }
+  #erp-root .stat-card.ok .value { color: var(--green); }
+
+  #erp-root table { width: 100%; border-collapse: collapse; }
+  #erp-root th {
+    text-align: right; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--mid-gray); padding: 8px 10px; border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  #erp-root td { padding: 10px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+  #erp-root tr:hover td { background: var(--panel-2); }
+
+  #erp-root .gauge-wrap { width: 90px; height: 6px; background: #14171a; border-radius: 3px; overflow: hidden; }
+  #erp-root .gauge-fill { height: 100%; border-radius: 3px; }
+  #erp-root .badge {
+    font-size: 10px; padding: 3px 8px; border-radius: 10px; letter-spacing: 0.5px; text-transform: uppercase;
+    font-weight: 700; display: inline-block;
+  }
+  #erp-root .badge.crit { background: rgba(193,70,47,.18); color: #e9765a; }
+  #erp-root .badge.low { background: rgba(242,183,5,.16); color: var(--yellow); }
+  #erp-root .badge.ok { background: rgba(76,154,106,.16); color: #6cc98d; }
+
+  #erp-root .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px;
+  }
+  #erp-root .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  #erp-root .form-grid label { font-size: 11px; color: var(--mid-gray); letter-spacing: 0.5px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  #erp-root input, #erp-root select {
+    width: 100%; background: var(--charcoal); border: 1px solid var(--line); color: var(--off-white);
+    padding: 8px 10px; border-radius: 4px; font-size: 13px;
+  }
+  #erp-root input:focus, #erp-root select:focus { outline: none; border-color: var(--steel-light); }
+
+  #erp-root .empty { text-align: center; padding: 50px 20px; color: var(--mid-gray); }
+  #erp-root .empty .big { font-size: 34px; margin-bottom: 8px; }
+
+  #erp-root .modal-backdrop {
+    position: absolute; inset: 0; background: rgba(0,0,0,.55);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+  }
+  #erp-root .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; width: 380px; }
+  #erp-root .modal h3 { margin: 0 0 14px 0; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+  #erp-root .modal-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
+  #erp-root .toast {
+    position: absolute; bottom: 18px; left: 18px; background: var(--panel-2); border: 1px solid var(--steel-light);
+    padding: 10px 16px; border-radius: 5px; font-size: 12px; z-index: 20; opacity: 0; transform: translateY(8px);
+    transition: all .25s ease; pointer-events: none;
+  }
+  #erp-root .toast.show { opacity: 1; transform: translateY(0); }
+  #erp-root .search-bar { display: flex; gap: 10px; margin-bottom: 14px; }
+  #erp-root .search-bar input { max-width: 260px; }
+  #erp-root .row-actions { display: flex; gap: 6px; }
+  #erp-root .type-tag { font-size: 10px; color: var(--steel-light); letter-spacing: 0.5px; text-transform: uppercase; }
+  #erp-root .flow-in { color: #6cc98d; }
+  #erp-root .flow-out { color: #e9765a; }
+
+  #erp-root .login-screen {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #2a2f34 0%, var(--charcoal) 70%);
+    min-height: 640px; width: 100%;
+  }
+  #erp-root .login-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 36px 34px; width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  #erp-root .login-brand { text-align: center; margin-bottom: 26px; }
+  #erp-root .login-brand .tag {
+    font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--yellow);
+    text-transform: uppercase;
+  }
+  #erp-root .login-brand h1 {
+    font-family: 'Oswald', sans-serif; font-size: 32px; letter-spacing: 1px; margin: 6px 0 0 0;
+  }
+  #erp-root .login-card label { font-size: 11px; color: var(--mid-gray); letter-spacing: 0.5px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  #erp-root .login-card .field { margin-bottom: 14px; }
+  #erp-root .login-error {
+    background: rgba(193,70,47,.15); border: 1px solid var(--red); color: #e9765a;
+    padding: 8px 12px; border-radius: 5px; font-size: 12px; margin-bottom: 14px; display: none;
+  }
+  #erp-root .login-error.show { display: block; }
+  #erp-root .login-card .btn { width: 100%; padding: 11px; font-size: 14px; margin-top: 4px; }
+  #erp-root .login-hint { text-align: center; font-size: 11px; color: var(--mid-gray); margin-top: 16px; line-height: 1.6; }
+  #erp-root .logout-link { cursor: pointer; color: var(--steel-light); }
+  #erp-root .logout-link:hover { color: var(--off-white); }
+</style>
+
+<div id="erp-root" dir="rtl" lang="ar">
+  <div class="login-screen" id="erp-login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="tag">نظام إدارة الفرع الإنتاجي</div>
+        <h1>الشافعي</h1>
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input id="login-user" type="email" placeholder="name@example.com"/></div>
+      <div class="field"><label>كلمة المرور</label><input id="login-pass" type="password" placeholder="••••••••" minlength="6"/></div>
+      <button class="btn yellow" id="login-submit">دخول</button>
+      <div class="login-hint" style="margin-top:12px;">
+        <span id="login-toggle-text">مفيش حساب؟</span>
+        <span class="logout-link" id="login-toggle-mode">إنشاء حساب جديد</span>
+      </div>
+      <div class="login-hint">مؤمّن عن طريق Supabase — بيانات حقيقية ومشفّرة</div>
+    </div>
+  </div>
+
+  <div class="sidebar" id="erp-sidebar" style="display:none;">
+    <div class="brand">
+      <div class="tag">أرضية المصنع / المخازن</div>
+      <h1>الشافعي</h1>
+    </div>
+    <div class="nav-item active" data-view="dashboard"><span class="dot">●</span> لوحة التحكم</div>
+    <div class="nav-item" data-view="materials"><span class="dot">●</span> الخامات</div>
+    <div class="nav-item" data-view="movement"><span class="dot">●</span> وارد / صادر المخزون</div>
+    <div class="nav-item" data-view="production"><span class="dot">●</span> أوامر الإنتاج</div>
+    <div class="nav-item" data-view="dailylog"><span class="dot">●</span> يومية الإنتاج</div>
+    <div class="nav-item" data-view="finished"><span class="dot">●</span> المنتج التام</div>
+    <div class="nav-item" data-view="machines"><span class="dot">●</span> الماكينات</div>
+    <div class="nav-item" data-view="reports"><span class="dot">●</span> التقارير</div>
+    <div class="nav-item" data-view="ledger"><span class="dot">●</span> سجل الحركات</div>
+    <div class="sidebar-foot">
+      <div id="sidebar-user" style="margin-bottom:6px;"></div>
+      <span class="logout-link" id="btn-logout">تسجيل الخروج</span>
+    </div>
+  </div>
+
+  <div class="main" id="erp-main" style="display:none;">
+    <div class="empty"><div class="big">⏳</div>جاري تحميل بيانات المخزون…</div>
+  </div>
+  <div class="toast" id="erp-toast"></div>
+</div>
+
+<script>
+(function(){
+  const root = document.getElementById('erp-root');
+  const mainEl = document.getElementById('erp-main');
+  const toastEl = document.getElementById('erp-toast');
+  const loginScreen = document.getElementById('erp-login-screen');
+  const sidebarEl = document.getElementById('erp-sidebar');
+
+  // === إعدادات Supabase ===
+  const SUPABASE_URL = 'https://ybwpfmsllbrpmzkfavlx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlid3BmbXNsbGJycG16a2Zhdmx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyODg4MzQsImV4cCI6MjEwMDg2NDgzNH0.H5FHcrJoQ9bbvTEgTdqBa9Dce_KyRy8h8QGdEp4_830';
+
+  let state = { materials: [], transactions: [], products: [], productionOrders: [], machines: [], dailyLog: [], loggedIn: false, currentUser: null, authToken: null, view: 'dashboard', loaded: false };
+
+  const UNIT_OPTS = ['كجم','طن','جم','لتر','قطعة','رول'];
+  const TYPE_OPTS = ['راتنج (خام)','راتنج (معاد تدويره)','ماستر باتش/لون','إضافات','تغليف'];
+
+  function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+  function fmt(n){ return Number(n).toLocaleString(undefined,{maximumFractionDigits:2}); }
+  function today(){ return new Date().toISOString().slice(0,10); }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(()=>toastEl.classList.remove('show'), 2200);
+  }
+
+  // === طبقة البيانات: Supabase Postgres (جدول app_data) بدل window.storage ===
+  async function dbGet(key){
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_data?key=eq.${encodeURIComponent(key)}&select=value`, {
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + (state.authToken || SUPABASE_ANON_KEY)
+      }
+    });
+    if (!res.ok) throw new Error('فشل تحميل ' + key);
+    const rows = await res.json();
+    return rows.length ? rows[0].value : null;
+  }
+  async function dbSet(key, value){
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_data`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + (state.authToken || SUPABASE_ANON_KEY),
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({ key, value, updated_at: new Date().toISOString() })
+    });
+    if (!res.ok) throw new Error('فشل حفظ ' + key);
+  }
+
+  async function loadData(){
+    try {
+      const v = await dbGet('materials');
+      state.materials = v || seedMaterials();
+      if (!v) await dbSet('materials', state.materials);
+    } catch(e){ state.materials = seedMaterials(); }
+    try {
+      const v = await dbGet('transactions');
+      state.transactions = v || [];
+    } catch(e){ state.transactions = []; }
+    try {
+      const v = await dbGet('products');
+      state.products = v || seedProducts();
+      if (!v) await dbSet('products', state.products);
+    } catch(e){ state.products = seedProducts(); }
+    try {
+      const v = await dbGet('productionOrders');
+      state.productionOrders = v || [];
+    } catch(e){ state.productionOrders = []; }
+    try {
+      const v = await dbGet('machines');
+      state.machines = v || seedMachines();
+      if (!v) await dbSet('machines', state.machines);
+    } catch(e){ state.machines = seedMachines(); }
+    try {
+      const v = await dbGet('dailyLog');
+      state.dailyLog = v || [];
+    } catch(e){ state.dailyLog = []; }
+    finishLoad();
+  }
+
+  function finishLoad(){
+    state.loaded = true;
+    if (state.loggedIn) showApp(); else render();
+  }
+
+  async function loadDataWithFailsafe(){
+    state.loaded = false;
+    const timeout = setTimeout(() => {
+      if (!state.loaded){
+        state.materials = state.materials.length ? state.materials : seedMaterials();
+        state.products = state.products.length ? state.products : seedProducts();
+        state.machines = state.machines.length ? state.machines : seedMachines();
+        finishLoad();
+      }
+    }, 6000);
+    try {
+      await loadData();
+    } catch(e){
+      state.materials = state.materials.length ? state.materials : seedMaterials();
+      state.products = state.products.length ? state.products : seedProducts();
+      state.machines = state.machines.length ? state.machines : seedMachines();
+      finishLoad();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function seedMaterials(){
+    return [
+      { id: uid('mat'), name:'PP هوموبوليمر H030', type:'راتنج (خام)', unit:'كجم', stock:1250, reorder:800, supplier:'Sabic Regional', lot:'PP-H030-A2' },
+      { id: uid('mat'), name:'HDPE درجة نفخ', type:'راتنج (خام)', unit:'كجم', stock:420, reorder:600, supplier:'Borouge', lot:'HD-BG-114' },
+      { id: uid('mat'), name:'ماستر باتش أسود 25%', type:'ماستر باتش/لون', unit:'كجم', stock:95, reorder:100, supplier:'Clariant', lot:'MB-BLK-9' },
+      { id: uid('mat'), name:'مطحون PP (داخلي)', type:'راتنج (معاد تدويره)', unit:'كجم', stock:680, reorder:300, supplier:'داخلي', lot:'RG-0725' },
+      { id: uid('mat'), name:'إضافة مثبت UV', type:'إضافات', unit:'كجم', stock:38, reorder:50, supplier:'BASF', lot:'UV-221' },
+    ];
+  }
+
+  async function saveMaterials(){
+    await dbSet('materials', state.materials);
+  }
+  async function saveTransactions(){
+    await dbSet('transactions', state.transactions);
+  }
+  async function saveProducts(){
+    await dbSet('products', state.products);
+  }
+  async function saveProductionOrders(){
+    await dbSet('productionOrders', state.productionOrders);
+  }
+  async function saveMachines(){
+    await dbSet('machines', state.machines);
+  }
+  async function saveDailyLog(){
+    await dbSet('dailyLog', state.dailyLog);
+  }
+
+  // === Supabase Auth ===
+  async function supabaseSignUp(email, password){
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.msg || data.error_description || data.error || 'فشل إنشاء الحساب');
+    return data;
+  }
+  async function supabaseSignIn(email, password){
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.msg || data.error_description || data.error || 'بيانات الدخول غير صحيحة');
+    return data;
+  }
+  async function supabaseGetUser(token){
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token }
+    });
+    if (!res.ok) throw new Error('جلسة غير صالحة');
+    return res.json();
+  }
+  async function supabaseSignOut(token){
+    try {
+      await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token }
+      });
+    } catch(e){}
+  }
+  function saveSession(session){
+    try { localStorage.setItem('shafei_session', JSON.stringify(session)); } catch(e){}
+  }
+  function loadSession(){
+    try { const s = localStorage.getItem('shafei_session'); return s ? JSON.parse(s) : null; } catch(e){ return null; }
+  }
+  function clearSession(){
+    try { localStorage.removeItem('shafei_session'); } catch(e){}
+  }
+
+  function seedMachines(){
+    return [
+      { id: uid('mc'), name:'ماكينة حقن 01', status:'تعمل', technician:'محمد علي' },
+      { id: uid('mc'), name:'خط سحب A', status:'متوقفة', technician:'' },
+      { id: uid('mc'), name:'ماكينة نفخ 02', status:'صيانة', technician:'أحمد حسن' },
+    ];
+  }
+
+  function seedProducts(){
+    // كميات الوصفة هي "لكل وحدة واحدة" من المنتج التام
+    const byName = n => state.materials.find(m=>m.name===n);
+    const pp = byName('PP هوموبوليمر H030');
+    const mb = byName('ماستر باتش أسود 25%');
+    const bom = [];
+    if (pp) bom.push({ materialId: pp.id, qtyPerUnit: 0.95 });
+    if (mb) bom.push({ materialId: mb.id, qtyPerUnit: 0.05 });
+    return [
+      { id: uid('prod'), name:'صندوق تخزين أسود 40 لتر', unit:'قطعة', bom, finishedStock: 0 }
+    ];
+  }
+
+  function stockStatus(mat){
+    if (mat.stock <= mat.reorder * 0.5) return 'crit';
+    if (mat.stock <= mat.reorder) return 'low';
+    return 'ok';
+  }
+  function statusColor(s){ return s==='crit' ? 'var(--red)' : s==='low' ? 'var(--yellow)' : 'var(--green)'; }
+  function statusLabel(s){ return s==='crit' ? 'حرج' : s==='low' ? 'يحتاج طلب' : 'متوفر'; }
+
+  function setView(v){
+    state.view = v;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view===v));
+    render();
+  }
+
+  function render(){
+    if (!state.loaded){ mainEl.innerHTML = '<div class="empty"><div class="big">⏳</div>جاري تحميل بيانات المخزون…</div>'; return; }
+    if (state.view === 'dashboard') return renderDashboard();
+    if (state.view === 'materials') return renderMaterials();
+    if (state.view === 'movement') return renderMovement();
+    if (state.view === 'production') return renderProduction();
+    if (state.view === 'dailylog') return renderDailyLog();
+    if (state.view === 'finished') return renderFinishedGoods();
+    if (state.view === 'machines') return renderMachines();
+    if (state.view === 'reports') return renderReports();
+    if (state.view === 'ledger') return renderLedger();
+  }
+
+  function renderDashboard(){
+    const total = state.materials.length;
+    const crit = state.materials.filter(m => stockStatus(m)==='crit').length;
+    const low = state.materials.filter(m => stockStatus(m)==='low').length;
+    const recentTx = [...state.transactions].sort((a,b)=> b.date.localeCompare(a.date)).slice(0,6);
+
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>نظرة عامة على المخزون</h2><div class="sub">حالة مخزون الخامات في الفرع الإنتاجي</div></div>
+        <button class="btn yellow" id="btn-quick-move">+ تسجيل حركة</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="label">إجمالي الخامات</div><div class="value">${total}</div></div>
+        <div class="stat-card ${low? 'alert':''}"><div class="label">أقل من حد الطلب</div><div class="value">${low}</div></div>
+        <div class="stat-card ${crit? 'alert':''}"><div class="label">نقص حرج</div><div class="value">${crit}</div></div>
+        <div class="stat-card ok"><div class="label">الحركات المسجلة</div><div class="value">${state.transactions.length}</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">مستويات المخزون</div>
+        <table>
+          <thead><tr><th>الخامة</th><th>النوع</th><th>الرصيد</th><th>المستوى</th><th>الحالة</th></tr></thead>
+          <tbody>
+            ${state.materials.map(m=>{
+              const s = stockStatus(m);
+              const pct = Math.min(100, (m.stock / (m.reorder*2 || 1)) * 100);
+              return `<tr>
+                <td>${m.name}<div class="type-tag mono">${m.lot}</div></td>
+                <td class="type-tag">${m.type}</td>
+                <td class="mono">${fmt(m.stock)} ${m.unit}</td>
+                <td><div class="gauge-wrap"><div class="gauge-fill" style="width:${pct}%; background:${statusColor(s)}"></div></div></td>
+                <td><span class="badge ${s}">${statusLabel(s)}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">آخر الحركات</div>
+        ${recentTx.length===0 ? '<div class="empty" style="padding:20px;">لا توجد حركات مسجلة بعد.</div>' : `
+        <table>
+          <thead><tr><th>التاريخ</th><th>الخامة</th><th>الاتجاه</th><th>الكمية</th><th>المرجع</th></tr></thead>
+          <tbody>
+            ${recentTx.map(t=>{
+              const mat = state.materials.find(m=>m.id===t.materialId);
+              return `<tr>
+                <td class="mono">${t.date}</td>
+                <td>${mat? mat.name : '(محذوفة)'}</td>
+                <td class="${t.kind==='in'?'flow-in':'flow-out'}">${t.kind==='in'?'▲ وارد':'▼ صادر'}</td>
+                <td class="mono">${fmt(t.qty)} ${mat? mat.unit : ''}</td>
+                <td class="type-tag">${t.ref || '—'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    document.getElementById('btn-quick-move').onclick = () => setView('movement');
+  }
+
+  function renderMaterials(){
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>الخامات</h2><div class="sub">القائمة الرئيسية للخامات والراتنجات والمستهلكات</div></div>
+        <button class="btn yellow" id="btn-add-mat">+ إضافة خامة</button>
+      </div>
+      <div class="search-bar">
+        <input id="mat-search" placeholder="بحث بالاسم أو رقم اللوط..." />
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>الاسم</th><th>النوع</th><th>اللوط</th><th>الرصيد</th><th>حد الطلب</th><th>المورد</th><th>الحالة</th><th></th></tr></thead>
+          <tbody id="mat-tbody"></tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('btn-add-mat').onclick = () => openMaterialModal();
+    document.getElementById('mat-search').addEventListener('input', e => renderMatRows(e.target.value));
+    renderMatRows('');
+  }
+
+  function renderMatRows(filter){
+    const f = filter.trim().toLowerCase();
+    const rows = state.materials.filter(m => !f || m.name.toLowerCase().includes(f) || m.lot.toLowerCase().includes(f));
+    const tbody = document.getElementById('mat-tbody');
+    if (rows.length===0){ tbody.innerHTML = `<tr><td colspan="8"><div class="empty">لا توجد خامات مطابقة لـ "${filter}".</div></td></tr>`; return; }
+    tbody.innerHTML = rows.map(m=>{
+      const s = stockStatus(m);
+      return `<tr>
+        <td>${m.name}</td>
+        <td class="type-tag">${m.type}</td>
+        <td class="mono">${m.lot}</td>
+        <td class="mono">${fmt(m.stock)} ${m.unit}</td>
+        <td class="mono">${fmt(m.reorder)} ${m.unit}</td>
+        <td>${m.supplier}</td>
+        <td><span class="badge ${s}">${statusLabel(s)}</span></td>
+        <td><div class="row-actions">
+          <button class="btn ghost small" data-edit="${m.id}">تعديل</button>
+          <button class="btn ghost small" data-del="${m.id}">حذف</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openMaterialModal(b.dataset.edit));
+    tbody.querySelectorAll('[data-del]').forEach(b => b.onclick = () => deleteMaterial(b.dataset.del));
+  }
+
+  function openMaterialModal(id){
+    const editing = !!id;
+    const mat = editing ? state.materials.find(m=>m.id===id) : { name:'', type:TYPE_OPTS[0], unit:'كجم', stock:0, reorder:0, supplier:'', lot:'' };
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>${editing ? 'تعديل خامة' : 'إضافة خامة'}</h3>
+        <div class="form-grid">
+          <div style="grid-column:1/3;"><label>اسم الخامة</label><input id="f-name" value="${mat.name}" placeholder="مثال: PP هوموبوليمر H030"/></div>
+          <div><label>النوع</label><select id="f-type">${TYPE_OPTS.map(t=>`<option ${t===mat.type?'selected':''}>${t}</option>`).join('')}</select></div>
+          <div><label>الوحدة</label><select id="f-unit">${UNIT_OPTS.map(u=>`<option ${u===mat.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+          <div><label>الرصيد الحالي</label><input id="f-stock" type="number" step="0.01" value="${mat.stock}"/></div>
+          <div><label>حد الطلب</label><input id="f-reorder" type="number" step="0.01" value="${mat.reorder}"/></div>
+          <div><label>رقم اللوط/الدفعة</label><input id="f-lot" value="${mat.lot}" placeholder="مثال: PP-H030-A2"/></div>
+          <div><label>المورد</label><input id="f-supplier" value="${mat.supplier}" placeholder="مثال: Sabic Regional"/></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="f-cancel">إلغاء</button>
+          <button class="btn yellow" id="f-save">${editing ? 'حفظ التعديلات' : 'إضافة الخامة'}</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+    wrap.querySelector('#f-cancel').onclick = () => wrap.remove();
+    wrap.querySelector('#f-save').onclick = async () => {
+      const name = wrap.querySelector('#f-name').value.trim();
+      if (!name){ showToast('اسم الخامة مطلوب'); return; }
+      const data = {
+        name,
+        type: wrap.querySelector('#f-type').value,
+        unit: wrap.querySelector('#f-unit').value,
+        stock: parseFloat(wrap.querySelector('#f-stock').value) || 0,
+        reorder: parseFloat(wrap.querySelector('#f-reorder').value) || 0,
+        lot: wrap.querySelector('#f-lot').value.trim(),
+        supplier: wrap.querySelector('#f-supplier').value.trim(),
+      };
+      if (editing){
+        Object.assign(mat, data);
+      } else {
+        state.materials.push({ id: uid('mat'), ...data });
+      }
+      try {
+        await saveMaterials();
+        showToast(editing ? 'تم تحديث الخامة' : 'تمت إضافة الخامة');
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        render();
+      }
+    };
+  }
+
+  async function deleteMaterial(id){
+    const mat = state.materials.find(m=>m.id===id);
+    if (!mat) return;
+    if (!confirm(`حذف "${mat.name}" من قائمة الخامات؟ سيتم الاحتفاظ بسجل الحركات.`)) return;
+    state.materials = state.materials.filter(m=>m.id!==id);
+    await saveMaterials();
+    showToast('تم حذف الخامة');
+    render();
+  }
+
+  function renderMovement(){
+    if (state.materials.length===0){
+      mainEl.innerHTML = `<div class="topbar"><div><h2>وارد / صادر المخزون</h2><div class="sub">تسجيل التوريدات الواردة أو استهلاك الإنتاج</div></div></div>
+      <div class="empty"><div class="big">📦</div>أضف خامة أولاً قبل تسجيل الحركات.</div>`;
+      return;
+    }
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>وارد / صادر المخزون</h2><div class="sub">تسجيل التوريدات الواردة أو استهلاك الإنتاج</div></div>
+      </div>
+      <div class="card" style="max-width:480px;">
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button class="btn" id="mode-in" style="flex:1;">▲ وارد</button>
+          <button class="btn ghost" id="mode-out" style="flex:1;">▼ صادر</button>
+        </div>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div><label>الخامة</label>
+            <select id="mv-mat">${state.materials.map(m=>`<option value="${m.id}">${m.name} (${fmt(m.stock)} ${m.unit} بالمخزون)</option>`).join('')}</select>
+          </div>
+          <div><label>الكمية</label><input id="mv-qty" type="number" step="0.01" placeholder="0.00"/></div>
+          <div><label>التاريخ</label><input id="mv-date" type="date" value="${today()}"/></div>
+          <div><label>المرجع (رقم أمر شراء / أمر إنتاج)</label><input id="mv-ref" placeholder="مثال: PO-2291 أو WO-518"/></div>
+          <div><label>ملاحظات</label><input id="mv-notes" placeholder="اختياري"/></div>
+        </div>
+        <div class="modal-actions" style="justify-content:flex-start;">
+          <button class="btn yellow" id="mv-submit">تسجيل الحركة</button>
+        </div>
+      </div>
+    `;
+    let kind = 'in';
+    const inBtn = document.getElementById('mode-in');
+    const outBtn = document.getElementById('mode-out');
+    function setKind(k){
+      kind = k;
+      inBtn.className = k==='in' ? 'btn' : 'btn ghost';
+      outBtn.className = k==='out' ? 'btn' : 'btn ghost';
+    }
+    inBtn.onclick = () => setKind('in');
+    outBtn.onclick = () => setKind('out');
+
+    document.getElementById('mv-submit').onclick = async () => {
+      const matId = document.getElementById('mv-mat').value;
+      const qty = parseFloat(document.getElementById('mv-qty').value);
+      const date = document.getElementById('mv-date').value || today();
+      const ref = document.getElementById('mv-ref').value.trim();
+      const notes = document.getElementById('mv-notes').value.trim();
+      if (!qty || qty <= 0){ showToast('أدخل كمية صحيحة'); return; }
+      const mat = state.materials.find(m=>m.id===matId);
+      if (kind==='out' && qty > mat.stock){
+        if (!confirm(`سيؤدي هذا إلى رصيد سالب (المتاح ${fmt(mat.stock)} ${mat.unit}). هل تريد المتابعة؟`)) return;
+      }
+      mat.stock = kind==='in' ? mat.stock + qty : mat.stock - qty;
+      state.transactions.push({ id: uid('tx'), materialId: matId, kind, qty, date, ref, notes });
+      try {
+        await Promise.all([saveMaterials(), saveTransactions()]);
+        showToast(`تم التسجيل: ${kind==='in'?'+':'-'}${fmt(qty)} ${mat.unit} — ${mat.name}`);
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        setView('dashboard');
+      }
+    };
+  }
+
+  function renderProduction(){
+    const runs = [...state.productionOrders].sort((a,b)=> b.date.localeCompare(a.date));
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>أوامر الإنتاج</h2><div class="sub">المنتجات التامة ووصفاتها (BOM) — تشغيل الأمر يخصم الخامات تلقائياً</div></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn ghost" id="btn-add-product">+ إضافة منتج / وصفة</button>
+          <button class="btn yellow" id="btn-run-order">+ جدولة أمر إنتاج</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">المنتجات والوصفات (BOM)</div>
+        ${state.products.length===0 ? '<div class="empty" style="padding:20px;">لا توجد منتجات معرّفة بعد.</div>' : `
+        <table>
+          <thead><tr><th>المنتج</th><th>الوحدة</th><th>الوصفة (لكل وحدة)</th><th></th></tr></thead>
+          <tbody>
+            ${state.products.map(p=>{
+              const bomTxt = p.bom.map(b=>{
+                const mat = state.materials.find(m=>m.id===b.materialId);
+                return mat ? `${fmt(b.qtyPerUnit)} ${mat.unit} ${mat.name}` : '(خامة محذوفة)';
+              }).join(' · ');
+              return `<tr>
+                <td>${p.name}</td>
+                <td class="type-tag">${p.unit}</td>
+                <td class="type-tag">${bomTxt || '— لا توجد وصفة —'}</td>
+                <td><div class="row-actions">
+                  <button class="btn ghost small" data-edit-prod="${p.id}">تعديل</button>
+                  <button class="btn ghost small" data-del-prod="${p.id}">حذف</button>
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+
+      <div class="card">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">سجل تشغيلات الإنتاج</div>
+        ${runs.length===0 ? '<div class="empty" style="padding:20px;">لا توجد أوامر إنتاج بعد.</div>' : `
+        <table>
+          <thead><tr><th>المرجع / التواريخ</th><th>المنتج</th><th>الماكينة</th><th>الكمية المخططة</th><th>سليم / هالك</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>
+            ${runs.map(r=>{
+              const p = state.products.find(pp=>pp.id===r.productId);
+              const mc = state.machines.find(m=>m.id===r.machineId);
+              const st = r.status || 'scheduled';
+              const badgeClass = st==='completed' ? 'ok' : st==='in_progress' ? 'low' : 'crit';
+              const badgeTxt = st==='completed' ? 'مكتمل' : st==='in_progress' ? 'تحت التشغيل' : 'مجدول';
+              return `<tr>
+                <td class="mono">${r.ref ? r.ref+'<br>' : ''}<span class="type-tag">${r.startDate}${r.endDate? ' → '+r.endDate : ''}</span></td>
+                <td>${p ? p.name : '(منتج محذوف)'}</td>
+                <td class="type-tag">${mc ? mc.name + (mc.technician? '<br><span class=\"mono\">فني: '+mc.technician+'</span>' : '') : '—'}</td>
+                <td class="mono">${fmt(r.qty)} ${p ? p.unit : ''}</td>
+                <td class="mono">${st==='completed' ? `${fmt(r.goodQty||0)} / ${fmt(r.scrapQty||0)}` : '—'}</td>
+                <td><span class="badge ${badgeClass}">${badgeTxt}</span></td>
+                <td><div class="row-actions">
+                  ${st==='scheduled' ? `<button class="btn ghost small" data-start="${r.id}">بدء</button>` : ''}
+                  ${st==='in_progress' ? `<button class="btn ghost small" data-complete="${r.id}">إنهاء</button>` : ''}
+                  ${st!=='completed' ? `<button class="btn ghost small" data-cancel-run="${r.id}">إلغاء</button>` : ''}
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    document.getElementById('btn-add-product').onclick = () => openProductModal();
+    document.getElementById('btn-run-order').onclick = () => openRunOrderModal();
+    mainEl.querySelectorAll('[data-edit-prod]').forEach(b => b.onclick = () => openProductModal(b.dataset.editProd));
+    mainEl.querySelectorAll('[data-del-prod]').forEach(b => b.onclick = () => deleteProduct(b.dataset.delProd));
+    mainEl.querySelectorAll('[data-start]').forEach(b => b.onclick = () => setRunStatus(b.dataset.start, 'in_progress'));
+    mainEl.querySelectorAll('[data-cancel-run]').forEach(b => b.onclick = () => cancelRun(b.dataset.cancelRun));
+    mainEl.querySelectorAll('[data-complete]').forEach(b => b.onclick = () => openCompleteModal(b.dataset.complete));
+  }
+
+  function openProductModal(id){
+    const editing = !!id;
+    const prod = editing ? state.products.find(p=>p.id===id) : { name:'', unit:'قطعة', bom:[] };
+    let bomRows = prod.bom.map(b => ({...b}));
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+
+    function bomRowsHtml(){
+      if (bomRows.length===0) return '<div class="type-tag" style="margin:8px 0;">لم تتم إضافة خامات للوصفة بعد.</div>';
+      return bomRows.map((b,i)=>{
+        const mat = state.materials.find(m=>m.id===b.materialId);
+        return `<div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+          <select data-bom-mat="${i}" style="flex:1;">
+            ${state.materials.map(m=>`<option value="${m.id}" ${m.id===b.materialId?'selected':''}>${m.name}</option>`).join('')}
+          </select>
+          <input data-bom-qty="${i}" type="number" step="0.001" value="${b.qtyPerUnit}" style="width:100px;" placeholder="كمية/وحدة"/>
+          <span class="type-tag">${mat?mat.unit:''}</span>
+          <button class="btn ghost small" data-bom-del="${i}">✕</button>
+        </div>`;
+      }).join('');
+    }
+
+    wrap.innerHTML = `
+      <div class="modal" style="width:440px;">
+        <h3>${editing ? 'تعديل منتج / وصفة' : 'إضافة منتج / وصفة'}</h3>
+        <div class="form-grid" style="grid-template-columns:2fr 1fr;">
+          <div><label>اسم المنتج</label><input id="p-name" value="${prod.name}" placeholder="مثال: صندوق تخزين أسود 40 لتر"/></div>
+          <div><label>الوحدة</label><select id="p-unit">${['قطعة','كجم','رول','طقم'].map(u=>`<option ${u===prod.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+        </div>
+        <div style="margin-top:14px;">
+          <label style="font-size:11px; color:var(--mid-gray); text-transform:uppercase; letter-spacing:0.5px;">الوصفة — الخامة المطلوبة لكل وحدة واحدة منتجة</label>
+          <div id="bom-rows" style="margin-top:8px;">${bomRowsHtml()}</div>
+          <button class="btn ghost small" id="bom-add" style="margin-top:4px;">+ إضافة خامة للوصفة</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="p-cancel">إلغاء</button>
+          <button class="btn yellow" id="p-save">${editing ? 'حفظ التعديلات' : 'إضافة المنتج'}</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+
+    function refreshBomRows(){
+      document.getElementById('bom-rows').innerHTML = bomRowsHtml();
+      wireBomRowEvents();
+    }
+    function wireBomRowEvents(){
+      wrap.querySelectorAll('[data-bom-mat]').forEach(sel => sel.onchange = e => { bomRows[+sel.dataset.bomMat].materialId = e.target.value; refreshBomRows(); });
+      wrap.querySelectorAll('[data-bom-qty]').forEach(inp => inp.onchange = e => { bomRows[+inp.dataset.bomQty].qtyPerUnit = parseFloat(e.target.value)||0; });
+      wrap.querySelectorAll('[data-bom-del]').forEach(btn => btn.onclick = () => { bomRows.splice(+btn.dataset.bomDel,1); refreshBomRows(); });
+    }
+    wireBomRowEvents();
+
+    document.getElementById('bom-add').onclick = () => {
+      if (state.materials.length===0){ showToast('أضف خامة أولاً'); return; }
+      bomRows.push({ materialId: state.materials[0].id, qtyPerUnit: 1 });
+      refreshBomRows();
+    };
+    document.getElementById('p-cancel').onclick = () => wrap.remove();
+    document.getElementById('p-save').onclick = async () => {
+      const name = document.getElementById('p-name').value.trim();
+      if (!name){ showToast('اسم المنتج مطلوب'); return; }
+      const data = { name, unit: document.getElementById('p-unit').value, bom: bomRows.filter(b=>b.materialId && b.qtyPerUnit>0) };
+      if (editing){ Object.assign(prod, data); }
+      else { state.products.push({ id: uid('prod'), finishedStock: 0, ...data }); }
+      try {
+        await saveProducts();
+        showToast(editing ? 'تم تحديث المنتج' : 'تمت إضافة المنتج');
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        render();
+      }
+    };
+  }
+
+  async function deleteProduct(id){
+    const p = state.products.find(x=>x.id===id);
+    if (!p) return;
+    if (!confirm(`حذف المنتج "${p.name}"؟ سيتم حذف وصفته، مع الاحتفاظ بسجل التشغيل.`)) return;
+    state.products = state.products.filter(x=>x.id!==id);
+    await saveProducts();
+    showToast('تم حذف المنتج');
+    render();
+  }
+
+  function openRunOrderModal(){
+    if (state.products.length===0){ showToast('عرّف وصفة منتج أولاً'); return; }
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>جدولة أمر إنتاج</h3>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div><label>المنتج</label><select id="ro-prod">${state.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+          <div><label>الكمية المخططة</label><input id="ro-qty" type="number" step="0.01" placeholder="0.00"/></div>
+          <div><label>الماكينة</label><select id="ro-machine"><option value="">— غير محددة —</option>${state.machines.map(m=>`<option value="${m.id}">${m.name}${m.technician? ' — فني: '+m.technician : ''} (${m.status})</option>`).join('')}</select></div>
+          <div><label>تاريخ البدء</label><input id="ro-start" type="date" value="${today()}"/></div>
+          <div><label>تاريخ الانتهاء المستهدف</label><input id="ro-end" type="date" value="${today()}"/></div>
+          <div><label>المرجع (رقم أمر الشغل)</label><input id="ro-ref" placeholder="مثال: WO-518"/></div>
+        </div>
+        <div id="ro-preview" class="type-tag" style="margin-top:10px; line-height:1.6;"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="ro-cancel">إلغاء</button>
+          <button class="btn yellow" id="ro-run">إضافة للجدول</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+
+    function updatePreview(){
+      const prod = state.products.find(p=>p.id===document.getElementById('ro-prod').value);
+      const qty = parseFloat(document.getElementById('ro-qty').value) || 0;
+      const preview = document.getElementById('ro-preview');
+      if (!prod || prod.bom.length===0){ preview.innerHTML = 'لا توجد وصفة لهذا المنتج — لن يتم خصم أي شيء عند الإنهاء.'; return; }
+      preview.innerHTML = 'سيتم احتياجه عند الإنهاء: ' + prod.bom.map(b=>{
+        const mat = state.materials.find(m=>m.id===b.materialId);
+        if (!mat) return '';
+        const need = b.qtyPerUnit * qty;
+        const short = need > mat.stock;
+        return `<span style="${short?'color:var(--red);font-weight:600;':''}">${fmt(need)} ${mat.unit} ${mat.name}${short? ' (نقص، المتاح فقط '+fmt(mat.stock)+')':''}</span>`;
+      }).join(' · ');
+    }
+    document.getElementById('ro-prod').onchange = updatePreview;
+    document.getElementById('ro-qty').oninput = updatePreview;
+    updatePreview();
+
+    document.getElementById('ro-cancel').onclick = () => wrap.remove();
+    document.getElementById('ro-run').onclick = async () => {
+      const prod = state.products.find(p=>p.id===document.getElementById('ro-prod').value);
+      const qty = parseFloat(document.getElementById('ro-qty').value);
+      const startDate = document.getElementById('ro-start').value || today();
+      const endDate = document.getElementById('ro-end').value || startDate;
+      const ref = document.getElementById('ro-ref').value.trim();
+      const machineId = document.getElementById('ro-machine').value || null;
+      if (!qty || qty<=0){ showToast('أدخل كمية صحيحة'); return; }
+
+      state.productionOrders.push({
+        id: uid('run'), productId: prod.id, qty, startDate, endDate, ref, machineId,
+        status: 'scheduled', consumed: [], goodQty: 0, scrapQty: 0
+      });
+      try {
+        await saveProductionOrders();
+        showToast(`تمت الجدولة: ${fmt(qty)} ${prod.unit} ${prod.name}`);
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        setView('production');
+      }
+    };
+  }
+
+  async function setRunStatus(id, status){
+    const run = state.productionOrders.find(r=>r.id===id);
+    if (!run) return;
+    run.status = status;
+    await saveProductionOrders();
+    showToast(status==='in_progress' ? 'تم بدء الأمر' : 'تم تحديث الأمر');
+    render();
+  }
+
+  async function cancelRun(id){
+    if (!confirm('إلغاء أمر الإنتاج هذا؟ لن يتأثر المخزون.')) return;
+    state.productionOrders = state.productionOrders.filter(r=>r.id!==id);
+    await saveProductionOrders();
+    showToast('تم إلغاء الأمر');
+    render();
+  }
+
+  function openCompleteModal(id){
+    const run = state.productionOrders.find(r=>r.id===id);
+    const prod = state.products.find(p=>p.id===run.productId);
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>إنهاء أمر الإنتاج</h3>
+        <div class="type-tag" style="margin-bottom:10px;">${prod.name} — المخطط ${fmt(run.qty)} ${prod.unit}</div>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+          <div><label>نسبة الهالك الفعلية %</label><input id="co-scrap" type="number" step="0.1" value="0" placeholder="مثال: 3.5"/></div>
+          <div><label>تاريخ الإنهاء</label><input id="co-date" type="date" value="${today()}"/></div>
+        </div>
+        <div id="co-preview" class="type-tag" style="margin-top:10px; line-height:1.6;"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="co-cancel">إلغاء</button>
+          <button class="btn yellow" id="co-confirm">إنهاء وخصم المخزون</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+
+    function updatePreview(){
+      const scrapPct = parseFloat(document.getElementById('co-scrap').value) || 0;
+      const goodQty = run.qty * (1 - scrapPct/100);
+      const scrapQty = run.qty - goodQty;
+      const lines = [`الناتج السليم: <b>${fmt(goodQty)} ${prod.unit}</b> · الهالك: <b>${fmt(scrapQty)} ${prod.unit}</b>`];
+      prod.bom.forEach(b=>{
+        const mat = state.materials.find(m=>m.id===b.materialId);
+        if (!mat) return;
+        const need = b.qtyPerUnit * run.qty;
+        const short = need > mat.stock;
+        lines.push(`<span style="${short?'color:var(--red);font-weight:600;':''}">− ${fmt(need)} ${mat.unit} ${mat.name}${short?' (نقص)':''}</span>`);
+      });
+      document.getElementById('co-preview').innerHTML = lines.join('<br>');
+    }
+    document.getElementById('co-scrap').oninput = updatePreview;
+    updatePreview();
+
+    document.getElementById('co-cancel').onclick = () => wrap.remove();
+    document.getElementById('co-confirm').onclick = async () => {
+      const scrapPct = parseFloat(document.getElementById('co-scrap').value) || 0;
+      const date = document.getElementById('co-date').value || today();
+      const goodQty = run.qty * (1 - scrapPct/100);
+      const scrapQty = run.qty - goodQty;
+
+      const shortages = prod.bom.filter(b=>{
+        const mat = state.materials.find(m=>m.id===b.materialId);
+        return mat && (b.qtyPerUnit*run.qty) > mat.stock;
+      });
+      if (shortages.length>0){
+        if (!confirm('بعض الخامات ستصبح برصيد سالب. هل تريد الإنهاء رغم ذلك؟')) return;
+      }
+
+      const consumed = [];
+      prod.bom.forEach(b=>{
+        const mat = state.materials.find(m=>m.id===b.materialId);
+        if (!mat) return;
+        const need = b.qtyPerUnit * run.qty;
+        mat.stock -= need;
+        consumed.push({ materialId: mat.id, qty: need });
+        state.transactions.push({ id: uid('tx'), materialId: mat.id, kind:'out', qty: need, date, ref: run.ref || `إنتاج: ${prod.name}`, notes: 'استهلاك لأمر إنتاج' });
+      });
+      prod.finishedStock = (prod.finishedStock || 0) + goodQty;
+
+      run.status = 'completed';
+      run.endDate = date;
+      run.consumed = consumed;
+      run.goodQty = goodQty;
+      run.scrapQty = scrapQty;
+      run.scrapPercent = scrapPct;
+
+      try {
+        await Promise.all([saveMaterials(), saveTransactions(), saveProductionOrders(), saveProducts()]);
+        showToast(`تم الإنهاء: +${fmt(goodQty)} ${prod.unit} ${prod.name} إلى المنتج التام`);
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        setView('production');
+      }
+    };
+  }
+
+  function renderDailyLog(){
+    const entries = [...state.dailyLog].sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    const totalGood = entries.reduce((s,e)=> s + (e.goodQty||0), 0);
+    const totalScrap = entries.reduce((s,e)=> s + (e.scrapQty||0), 0);
+
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>يومية الإنتاج</h2><div class="sub">سجل يومي سريع لناتج كل وردية/ماكينة — مستقل عن أوامر الإنتاج الرسمية</div></div>
+        <button class="btn yellow" id="btn-add-log">+ تسجيل يومية</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="label">عدد التسجيلات</div><div class="value">${entries.length}</div></div>
+        <div class="stat-card ok"><div class="label">إجمالي السليم</div><div class="value">${fmt(totalGood)}</div></div>
+        <div class="stat-card ${totalScrap>0?'alert':''}"><div class="label">إجمالي الهالك</div><div class="value">${fmt(totalScrap)}</div></div>
+      </div>
+
+      <div class="card">
+        ${entries.length===0 ? '<div class="empty"><div class="big">📝</div>لا توجد تسجيلات يومية بعد.</div>' : `
+        <table>
+          <thead><tr><th>التاريخ</th><th>الوردية</th><th>الماكينة</th><th>المنتج</th><th>سليم</th><th>هالك</th><th>ملاحظات</th><th></th></tr></thead>
+          <tbody>
+            ${entries.map(e=>{
+              const mc = state.machines.find(m=>m.id===e.machineId);
+              const p = state.products.find(pp=>pp.id===e.productId);
+              return `<tr>
+                <td class="mono">${e.date}</td>
+                <td class="type-tag">${e.shift}</td>
+                <td class="type-tag">${mc ? mc.name : '—'}</td>
+                <td>${p ? p.name : '—'}</td>
+                <td class="mono">${fmt(e.goodQty||0)}</td>
+                <td class="mono">${fmt(e.scrapQty||0)}</td>
+                <td class="type-tag">${e.notes || '—'}</td>
+                <td><div class="row-actions">
+                  <button class="btn ghost small" data-del-log="${e.id}">حذف</button>
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    document.getElementById('btn-add-log').onclick = () => openDailyLogModal();
+    mainEl.querySelectorAll('[data-del-log]').forEach(b => b.onclick = () => deleteDailyLog(b.dataset.delLog));
+  }
+
+  function openDailyLogModal(){
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>تسجيل يومية إنتاج</h3>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+          <div><label>التاريخ</label><input id="dl-date" type="date" value="${today()}"/></div>
+          <div><label>الوردية</label><select id="dl-shift"><option>صباحية</option><option>مسائية</option><option>ليلية</option></select></div>
+          <div><label>الماكينة</label><select id="dl-machine"><option value="">— غير محددة —</option>${state.machines.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select></div>
+          <div><label>المنتج</label><select id="dl-product"><option value="">— غير محدد —</option>${state.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+          <div><label>الكمية السليمة</label><input id="dl-good" type="number" step="0.01" placeholder="0.00"/></div>
+          <div><label>كمية الهالك</label><input id="dl-scrap" type="number" step="0.01" placeholder="0.00"/></div>
+          <div style="grid-column:1/3;"><label>ملاحظات</label><input id="dl-notes" placeholder="اختياري — أعطال، توقفات، إلخ"/></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="dl-cancel">إلغاء</button>
+          <button class="btn yellow" id="dl-save">حفظ التسجيل</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+    document.getElementById('dl-cancel').onclick = () => wrap.remove();
+    document.getElementById('dl-save').onclick = async () => {
+      const date = document.getElementById('dl-date').value || today();
+      const shift = document.getElementById('dl-shift').value;
+      const machineId = document.getElementById('dl-machine').value || null;
+      const productId = document.getElementById('dl-product').value || null;
+      const goodQty = parseFloat(document.getElementById('dl-good').value) || 0;
+      const scrapQty = parseFloat(document.getElementById('dl-scrap').value) || 0;
+      const notes = document.getElementById('dl-notes').value.trim();
+      if (goodQty<=0 && scrapQty<=0){ showToast('أدخل كمية سليمة أو هالك على الأقل'); return; }
+      state.dailyLog.push({ id: uid('log'), date, shift, machineId, productId, goodQty, scrapQty, notes });
+      try {
+        await saveDailyLog();
+        showToast('تم حفظ التسجيل اليومي');
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        render();
+      }
+    };
+  }
+
+  async function deleteDailyLog(id){
+    if (!confirm('حذف هذا التسجيل اليومي؟')) return;
+    state.dailyLog = state.dailyLog.filter(e=>e.id!==id);
+    await saveDailyLog();
+    showToast('تم الحذف');
+    render();
+  }
+
+  function renderFinishedGoods(){
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>المنتج التام</h2><div class="sub">رصيد المنتجات المكتملة، جاهزة للشحن</div></div>
+      </div>
+      <div class="card">
+        ${state.products.length===0 ? '<div class="empty"><div class="big">📦</div>لا توجد منتجات معرّفة بعد.</div>' : `
+        <table>
+          <thead><tr><th>المنتج</th><th>الرصيد الحالي</th><th></th></tr></thead>
+          <tbody>
+            ${state.products.map(p=>`<tr>
+              <td>${p.name}</td>
+              <td class="mono">${fmt(p.finishedStock||0)} ${p.unit}</td>
+              <td><div class="row-actions">
+                <button class="btn ghost small" data-adjust="${p.id}">شحن / تعديل</button>
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    mainEl.querySelectorAll('[data-adjust]').forEach(b => b.onclick = () => openAdjustFinishedModal(b.dataset.adjust));
+  }
+
+  function openAdjustFinishedModal(id){
+    const prod = state.products.find(p=>p.id===id);
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>تعديل رصيد المنتج التام</h3>
+        <div class="type-tag" style="margin-bottom:10px;">${prod.name} — الرصيد الحالي ${fmt(prod.finishedStock||0)} ${prod.unit}</div>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div><label>السبب</label><select id="fa-reason"><option>تم الشحن للعميل</option><option>تالف / مشطوب</option><option>تصحيح يدوي</option></select></div>
+          <div><label>الكمية المراد خصمها</label><input id="fa-qty" type="number" step="0.01" placeholder="0.00"/></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="fa-cancel">إلغاء</button>
+          <button class="btn yellow" id="fa-confirm">تطبيق</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+    document.getElementById('fa-cancel').onclick = () => wrap.remove();
+    document.getElementById('fa-confirm').onclick = async () => {
+      const qty = parseFloat(document.getElementById('fa-qty').value);
+      const reason = document.getElementById('fa-reason').value;
+      if (!qty || qty<=0){ showToast('أدخل كمية صحيحة'); return; }
+      if (qty > (prod.finishedStock||0) && !confirm('سيؤدي هذا لرصيد سالب من المنتج التام. هل تريد المتابعة؟')) return;
+      prod.finishedStock = (prod.finishedStock||0) - qty;
+      try {
+        await saveProducts();
+        showToast(`${reason}: -${fmt(qty)} ${prod.unit} ${prod.name}`);
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        render();
+      }
+    };
+  }
+
+  function renderMachines(){
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>الماكينات</h2><div class="sub">حالة خطوط/ماكينات الإنتاج والفني المسؤول عن كل ماكينة</div></div>
+        <button class="btn yellow" id="btn-add-machine">+ إضافة ماكينة</button>
+      </div>
+      <div class="card">
+        ${state.machines.length===0 ? '<div class="empty"><div class="big">⚙️</div>لم تتم إضافة ماكينات بعد.</div>' : `
+        <table>
+          <thead><tr><th>الماكينة</th><th>الفني المسؤول</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>
+            ${state.machines.map(m=>{
+              const cls = m.status==='تعمل' ? 'ok' : m.status==='صيانة' ? 'crit' : 'low';
+              return `<tr>
+                <td>${m.name}</td>
+                <td class="type-tag">${m.technician || '— غير محدد —'}</td>
+                <td><span class="badge ${cls}">${m.status}</span></td>
+                <td><div class="row-actions">
+                  <button class="btn ghost small" data-cycle-machine="${m.id}">تغيير الحالة</button>
+                  <button class="btn ghost small" data-edit-machine="${m.id}">تعديل</button>
+                  <button class="btn ghost small" data-del-machine="${m.id}">حذف</button>
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    document.getElementById('btn-add-machine').onclick = () => openMachineModal();
+    mainEl.querySelectorAll('[data-edit-machine]').forEach(b => b.onclick = () => openMachineModal(b.dataset.editMachine));
+    mainEl.querySelectorAll('[data-cycle-machine]').forEach(b => b.onclick = async () => {
+      const m = state.machines.find(x=>x.id===b.dataset.cycleMachine);
+      const order = ['تعمل','متوقفة','صيانة'];
+      m.status = order[(order.indexOf(m.status)+1) % order.length];
+      await saveMachines();
+      render();
+    });
+    mainEl.querySelectorAll('[data-del-machine]').forEach(b => b.onclick = async () => {
+      if (!confirm('حذف هذه الماكينة؟')) return;
+      state.machines = state.machines.filter(x=>x.id!==b.dataset.delMachine);
+      await saveMachines();
+      render();
+    });
+  }
+
+  function openMachineModal(id){
+    const editing = !!id;
+    const mc = editing ? state.machines.find(m=>m.id===id) : { name:'', technician:'', status:'متوقفة' };
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `
+      <div class="modal">
+        <h3>${editing ? 'تعديل ماكينة' : 'إضافة ماكينة'}</h3>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div><label>اسم الماكينة</label><input id="mc-name" value="${mc.name}" placeholder="مثال: ماكينة حقن 01"/></div>
+          <div><label>الفني المسؤول</label><input id="mc-tech" value="${mc.technician||''}" placeholder="مثال: محمد علي"/></div>
+          <div><label>الحالة</label><select id="mc-status">${['تعمل','متوقفة','صيانة'].map(s=>`<option ${s===mc.status?'selected':''}>${s}</option>`).join('')}</select></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="mc-cancel">إلغاء</button>
+          <button class="btn yellow" id="mc-save">${editing ? 'حفظ التعديلات' : 'إضافة الماكينة'}</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(wrap);
+    document.getElementById('mc-cancel').onclick = () => wrap.remove();
+    document.getElementById('mc-save').onclick = async () => {
+      const name = document.getElementById('mc-name').value.trim();
+      if (!name){ showToast('اسم الماكينة مطلوب'); return; }
+      const data = {
+        name,
+        technician: document.getElementById('mc-tech').value.trim(),
+        status: document.getElementById('mc-status').value,
+      };
+      if (editing){ Object.assign(mc, data); }
+      else { state.machines.push({ id: uid('mc'), ...data }); }
+      try {
+        await saveMachines();
+        showToast(editing ? 'تم تحديث الماكينة' : 'تمت إضافة الماكينة');
+      } catch(e){
+        showToast('تم الحفظ محلياً، لكن حدث خطأ في الاتصال بالتخزين');
+      } finally {
+        wrap.remove();
+        render();
+      }
+    };
+  }
+
+  function renderReports(){
+    const outTx = state.transactions.filter(t => t.kind === 'out');
+
+    // آخر 6 أشهر متاحة من الحركات
+    const months = Array.from(new Set(outTx.map(t => t.date.slice(0,7)))).sort().slice(-6);
+    if (months.length === 0){
+      const now = today().slice(0,7);
+      months.push(now);
+    }
+
+    // استهلاك شهري لكل خامة
+    const monthlyByMat = {};
+    state.materials.forEach(m => { monthlyByMat[m.id] = {}; months.forEach(mo => monthlyByMat[m.id][mo] = 0); });
+    outTx.forEach(t => {
+      const mo = t.date.slice(0,7);
+      if (monthlyByMat[t.materialId] && months.includes(mo)) monthlyByMat[t.materialId][mo] += t.qty;
+    });
+
+    // أكثر الخامات استهلاكاً (كل الأوقات)
+    const totalsByMat = {};
+    outTx.forEach(t => { totalsByMat[t.materialId] = (totalsByMat[t.materialId]||0) + t.qty; });
+    const topMats = Object.entries(totalsByMat)
+      .map(([id, qty]) => ({ mat: state.materials.find(m=>m.id===id), qty }))
+      .filter(x => x.mat)
+      .sort((a,b)=> b.qty - a.qty)
+      .slice(0, 6);
+    const maxTop = topMats.length ? topMats[0].qty : 1;
+
+    // أداء الماكينات
+    const machineStats = state.machines.map(m => {
+      const runs = state.productionOrders.filter(r => r.machineId === m.id && r.status === 'completed');
+      const good = runs.reduce((s,r)=> s + (r.goodQty||0), 0);
+      const scrap = runs.reduce((s,r)=> s + (r.scrapQty||0), 0);
+      const total = good + scrap;
+      const scrapRate = total > 0 ? (scrap/total*100) : 0;
+      return { machine: m, runsCount: runs.length, good, scrap, scrapRate };
+    });
+
+    // ملخص الإنتاج الكلي
+    const completedRuns = state.productionOrders.filter(r => r.status==='completed');
+    const totalGood = completedRuns.reduce((s,r)=> s + (r.goodQty||0), 0);
+    const totalScrap = completedRuns.reduce((s,r)=> s + (r.scrapQty||0), 0);
+    const overallScrapRate = (totalGood+totalScrap) > 0 ? (totalScrap/(totalGood+totalScrap)*100) : 0;
+
+    // ==== يومية الإنتاج (مصدر بيانات مستقل عن أوامر الإنتاج الرسمية) ====
+    const dlGood = state.dailyLog.reduce((s,e)=> s + (e.goodQty||0), 0);
+    const dlScrap = state.dailyLog.reduce((s,e)=> s + (e.scrapQty||0), 0);
+    const dlScrapRate = (dlGood+dlScrap) > 0 ? (dlScrap/(dlGood+dlScrap)*100) : 0;
+
+    const dlMachineStats = state.machines.map(m => {
+      const entries = state.dailyLog.filter(e => e.machineId === m.id);
+      const good = entries.reduce((s,e)=> s + (e.goodQty||0), 0);
+      const scrap = entries.reduce((s,e)=> s + (e.scrapQty||0), 0);
+      const total = good + scrap;
+      const scrapRate = total > 0 ? (scrap/total*100) : 0;
+      return { machine: m, entriesCount: entries.length, good, scrap, scrapRate };
+    }).filter(s => s.entriesCount > 0);
+
+    const dlProductTotals = {};
+    state.dailyLog.forEach(e => {
+      if (!e.productId) return;
+      if (!dlProductTotals[e.productId]) dlProductTotals[e.productId] = { good: 0, scrap: 0 };
+      dlProductTotals[e.productId].good += (e.goodQty||0);
+      dlProductTotals[e.productId].scrap += (e.scrapQty||0);
+    });
+    const dlProductStats = Object.entries(dlProductTotals)
+      .map(([id, v]) => ({ product: state.products.find(p=>p.id===id), ...v }))
+      .filter(x => x.product)
+      .sort((a,b)=> (b.good+b.scrap) - (a.good+a.scrap));
+
+    const dlMonths = Array.from(new Set(state.dailyLog.map(e => e.date.slice(0,7)))).sort().slice(-6);
+    const dlMonthly = {};
+    dlMonths.forEach(mo => dlMonthly[mo] = { good: 0, scrap: 0 });
+    state.dailyLog.forEach(e => {
+      const mo = e.date.slice(0,7);
+      if (dlMonthly[mo]) { dlMonthly[mo].good += (e.goodQty||0); dlMonthly[mo].scrap += (e.scrapQty||0); }
+    });
+
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>التقارير</h2><div class="sub">استهلاك الخامات، أداء الماكينات، وملخص الإنتاج</div></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><div class="label">أوامر إنتاج مكتملة</div><div class="value">${completedRuns.length}</div></div>
+        <div class="stat-card ok"><div class="label">إجمالي المنتج السليم</div><div class="value">${fmt(totalGood)}</div></div>
+        <div class="stat-card ${overallScrapRate>5?'alert':''}"><div class="label">إجمالي الهالك</div><div class="value">${fmt(totalScrap)}</div></div>
+        <div class="stat-card ${overallScrapRate>5?'alert':''}"><div class="label">نسبة الهالك الكلية</div><div class="value">${fmt(overallScrapRate)}%</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">أكثر الخامات استهلاكاً (صادر تراكمي)</div>
+        ${topMats.length===0 ? '<div class="empty" style="padding:20px;">لا توجد حركات صادر مسجلة بعد.</div>' : `
+        <table>
+          <thead><tr><th>الخامة</th><th>الاستهلاك</th><th>النسبة</th></tr></thead>
+          <tbody>
+            ${topMats.map(x=>{
+              const pct = Math.min(100, (x.qty / maxTop) * 100);
+              return `<tr>
+                <td>${x.mat.name}</td>
+                <td class="mono">${fmt(x.qty)} ${x.mat.unit}</td>
+                <td><div class="gauge-wrap" style="width:160px;"><div class="gauge-fill" style="width:${pct}%; background:var(--steel-light);"></div></div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">الاستهلاك الشهري لكل خامة</div>
+        ${state.materials.length===0 ? '<div class="empty" style="padding:20px;">لا توجد خامات معرّفة بعد.</div>' : `
+        <table>
+          <thead><tr><th>الخامة</th>${months.map(mo=>`<th class="mono">${mo}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${state.materials.map(m=>`<tr>
+              <td>${m.name}</td>
+              ${months.map(mo=>`<td class="mono">${fmt(monthlyByMat[m.id][mo]||0)}</td>`).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>`}
+      </div>
+
+      <div class="card">
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-size:14px; color:var(--mid-gray);">أداء الماكينات</div>
+        ${machineStats.length===0 ? '<div class="empty" style="padding:20px;">لا توجد ماكينات معرّفة بعد.</div>' : `
+        <table>
+          <thead><tr><th>الماكينة</th><th>أوامر مكتملة</th><th>سليم</th><th>هالك</th><th>نسبة الهالك</th></tr></thead>
+          <tbody>
+            ${machineStats.map(s=>{
+              const badge = s.scrapRate > 8 ? 'crit' : s.scrapRate > 3 ? 'low' : 'ok';
+              return `<tr>
+                <td>${s.machine.name}</td>
+                <td class="mono">${s.runsCount}</td>
+                <td class="mono">${fmt(s.good)}</td>
+                <td class="mono">${fmt(s.scrap)}</td>
+                <td><span class="badge ${badge}">${fmt(s.scrapRate)}%</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+
+      <div class="card" style="margin-top:18px; border-color:var(--steel);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.5px; font-size:14px; color:var(--mid-gray);">يومية الإنتاج (ميداني — من تسجيلات الورديات)</div>
+            <div style="font-size:11px; color:var(--mid-gray); margin-top:4px;">مصدر بيانات مستقل عن أوامر الإنتاج الرسمية أعلاه، ولا يخصم من المخزون. مفيد لمقارنة الرقم الميداني بالرقم الرسمي.</div>
+          </div>
+        </div>
+        ${state.dailyLog.length===0 ? '<div class="empty" style="padding:20px;">لا توجد تسجيلات يومية بعد.</div>' : `
+        <div class="stat-row" style="margin-bottom:18px;">
+          <div class="stat-card"><div class="label">تسجيلات اليومية</div><div class="value">${state.dailyLog.length}</div></div>
+          <div class="stat-card ok"><div class="label">سليم (ميداني)</div><div class="value">${fmt(dlGood)}</div></div>
+          <div class="stat-card ${dlScrapRate>5?'alert':''}"><div class="label">هالك (ميداني)</div><div class="value">${fmt(dlScrap)}</div></div>
+          <div class="stat-card ${dlScrapRate>5?'alert':''}"><div class="label">نسبة الهالك (ميداني)</div><div class="value">${fmt(dlScrapRate)}%</div></div>
+        </div>
+
+        ${dlMonths.length>0 ? `
+        <div style="font-size:12px; color:var(--mid-gray); margin-bottom:8px;">الاتجاه الشهري (سليم / هالك)</div>
+        <table style="margin-bottom:18px;">
+          <thead><tr><th>الشهر</th><th>سليم</th><th>هالك</th><th>نسبة الهالك</th></tr></thead>
+          <tbody>
+            ${dlMonths.map(mo=>{
+              const v = dlMonthly[mo];
+              const rate = (v.good+v.scrap)>0 ? (v.scrap/(v.good+v.scrap)*100) : 0;
+              return `<tr>
+                <td class="mono">${mo}</td>
+                <td class="mono">${fmt(v.good)}</td>
+                <td class="mono">${fmt(v.scrap)}</td>
+                <td class="mono">${fmt(rate)}%</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>` : ''}
+
+        ${dlMachineStats.length>0 ? `
+        <div style="font-size:12px; color:var(--mid-gray); margin-bottom:8px;">أداء الماكينات (ميداني)</div>
+        <table style="margin-bottom:18px;">
+          <thead><tr><th>الماكينة</th><th>عدد التسجيلات</th><th>سليم</th><th>هالك</th><th>نسبة الهالك</th></tr></thead>
+          <tbody>
+            ${dlMachineStats.map(s=>{
+              const badge = s.scrapRate > 8 ? 'crit' : s.scrapRate > 3 ? 'low' : 'ok';
+              return `<tr>
+                <td>${s.machine.name}</td>
+                <td class="mono">${s.entriesCount}</td>
+                <td class="mono">${fmt(s.good)}</td>
+                <td class="mono">${fmt(s.scrap)}</td>
+                <td><span class="badge ${badge}">${fmt(s.scrapRate)}%</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>` : ''}
+
+        ${dlProductStats.length>0 ? `
+        <div style="font-size:12px; color:var(--mid-gray); margin-bottom:8px;">ناتج المنتجات (ميداني)</div>
+        <table>
+          <thead><tr><th>المنتج</th><th>سليم</th><th>هالك</th></tr></thead>
+          <tbody>
+            ${dlProductStats.map(x=>`<tr>
+              <td>${x.product.name}</td>
+              <td class="mono">${fmt(x.good)} ${x.product.unit}</td>
+              <td class="mono">${fmt(x.scrap)} ${x.product.unit}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>` : ''}
+        `}
+      </div>
+    `;
+  }
+
+  function renderLedger(){
+    const rows = [...state.transactions].sort((a,b)=> b.date.localeCompare(a.date));
+    mainEl.innerHTML = `
+      <div class="topbar">
+        <div><h2>سجل الحركات</h2><div class="sub">السجل الكامل لحركات المخزون</div></div>
+      </div>
+      <div class="card">
+        ${rows.length===0 ? '<div class="empty"><div class="big">📋</div>لا توجد حركات مسجلة بعد.</div>' : `
+        <table>
+          <thead><tr><th>التاريخ</th><th>الخامة</th><th>الاتجاه</th><th>الكمية</th><th>المرجع</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            ${rows.map(t=>{
+              const mat = state.materials.find(m=>m.id===t.materialId);
+              return `<tr>
+                <td class="mono">${t.date}</td>
+                <td>${mat? mat.name : '(خامة محذوفة)'}</td>
+                <td class="${t.kind==='in'?'flow-in':'flow-out'}">${t.kind==='in'?'▲ وارد':'▼ صادر'}</td>
+                <td class="mono">${fmt(t.qty)} ${mat? mat.unit : ''}</td>
+                <td class="type-tag">${t.ref || '—'}</td>
+                <td class="type-tag">${t.notes || '—'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+  }
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => setView(item.dataset.view));
+  });
+
+  function showApp(){
+    loginScreen.style.display = 'none';
+    sidebarEl.style.display = 'flex';
+    mainEl.style.display = 'block';
+    document.getElementById('sidebar-user').textContent = 'مسجّل دخول: ' + state.currentUser;
+    render();
+  }
+
+  let authMode = 'login'; // 'login' | 'signup'
+  function setAuthMode(mode){
+    authMode = mode;
+    document.getElementById('login-submit').textContent = mode==='login' ? 'دخول' : 'إنشاء الحساب';
+    document.getElementById('login-toggle-text').textContent = mode==='login' ? 'مفيش حساب؟' : 'عندك حساب بالفعل؟';
+    document.getElementById('login-toggle-mode').textContent = mode==='login' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+    document.getElementById('login-error').classList.remove('show');
+  }
+  document.getElementById('login-toggle-mode').onclick = () => setAuthMode(authMode==='login' ? 'signup' : 'login');
+
+  async function attemptAuth(){
+    const email = document.getElementById('login-user').value.trim();
+    const pass = document.getElementById('login-pass').value;
+    const errEl = document.getElementById('login-error');
+    const submitBtn = document.getElementById('login-submit');
+    errEl.classList.remove('show');
+    if (!email || !pass){
+      errEl.textContent = 'أدخل البريد الإلكتروني وكلمة المرور';
+      errEl.classList.add('show');
+      return;
+    }
+    if (pass.length < 6){
+      errEl.textContent = 'كلمة المرور لازم تكون 6 أحرف على الأقل';
+      errEl.classList.add('show');
+      return;
+    }
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = '...جاري المعالجة';
+    try {
+      if (authMode === 'signup'){
+        await supabaseSignUp(email, pass);
+        errEl.style.color = '#6cc98d';
+        errEl.style.background = 'rgba(76,154,106,.15)';
+        errEl.style.borderColor = 'var(--green)';
+        errEl.textContent = 'تم إنشاء الحساب. لو مفعّل تأكيد البريد في Supabase، تحقق من الإيميل قبل الدخول.';
+        errEl.classList.add('show');
+        setAuthMode('login');
+      } else {
+        const data = await supabaseSignIn(email, pass);
+        state.loggedIn = true;
+        state.currentUser = data.user && data.user.email ? data.user.email : email;
+        state.authToken = data.access_token;
+        saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: state.currentUser });
+        await loadDataWithFailsafe();
+      }
+    } catch(err){
+      errEl.style.color = '#e9765a';
+      errEl.style.background = 'rgba(193,70,47,.15)';
+      errEl.style.borderColor = 'var(--red)';
+      errEl.textContent = err.message || 'حدث خطأ، حاول مرة أخرى';
+      errEl.classList.add('show');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+  document.getElementById('login-submit').onclick = attemptAuth;
+  document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key==='Enter') attemptAuth(); });
+  document.getElementById('login-user').addEventListener('keydown', e => { if (e.key==='Enter') attemptAuth(); });
+  document.getElementById('btn-logout').onclick = async () => {
+    if (state.authToken) await supabaseSignOut(state.authToken);
+    clearSession();
+    state.loggedIn = false;
+    state.currentUser = null;
+    state.authToken = null;
+    state.loaded = false;
+    sidebarEl.style.display = 'none';
+    mainEl.style.display = 'none';
+    loginScreen.style.display = 'flex';
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-pass').value = '';
+  };
+
+  async function restoreSession(){
+    const session = loadSession();
+    if (!session || !session.access_token) return;
+    try {
+      const user = await supabaseGetUser(session.access_token);
+      state.loggedIn = true;
+      state.currentUser = user.email || session.email;
+      state.authToken = session.access_token;
+    } catch(e){
+      clearSession();
+    }
+  }
+
+  async function boot(){
+    mainEl.innerHTML = '<div class="empty"><div class="big">⏳</div>جاري التحقق من الجلسة…</div>';
+    await restoreSession();
+    if (state.loggedIn){
+      await loadDataWithFailsafe();
+    } else {
+      state.loaded = true;
+      mainEl.innerHTML = '';
+    }
+  }
+  boot();
+})();
+</script>
